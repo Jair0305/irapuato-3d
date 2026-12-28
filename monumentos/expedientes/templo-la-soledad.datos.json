@@ -1,0 +1,46 @@
+{
+ "datos": [
+  {
+   "t": "Presbiterio",
+   "v": "De 1839; alargó la nave",
+   "fuente": "https://www.hmdb.org/m.asp?m=127385",
+   "sitio": "HMDB (placa histórica)"
+  },
+  {
+   "t": "Lugar de asilo",
+   "v": "Designado en 1774",
+   "fuente": "https://www.hmdb.org/m.asp?m=127385",
+   "sitio": "HMDB (placa histórica)"
+  },
+  {
+   "t": "Portada principal",
+   "v": "Perdida al construirse el convento de la Enseñanza, a principios del siglo XIX",
+   "fuente": "https://www.irapuato.gob.mx/centrohistorico/en/?p=635",
+   "sitio": "Gobierno de Irapuato"
+  }
+ ],
+ "mira": [
+  {
+   "v": "La torre única, que la placa del templo llama \"joya de América\"",
+   "fuente": "https://www.hmdb.org/m.asp?m=127385",
+   "sitio": "HMDB (placa histórica)"
+  },
+  {
+   "v": "La arquería neoclásica del costado, resto de un convento que nunca se terminó",
+   "fuente": "https://www.hmdb.org/m.asp?m=127385",
+   "sitio": "HMDB (placa histórica)"
+  }
+ ],
+ "historia": [
+  {
+   "v": "La Virgen de la Soledad fue elegida patrona después de que el pueblo se salvó del saqueo de Albino García.",
+   "fuente": "https://www.irapuato.gob.mx/centrohistorico/en/?p=635",
+   "sitio": "Gobierno de Irapuato"
+  },
+  {
+   "v": "Las monjas salieron el 25 de marzo de 1867 y el colegio vecino es sede del ayuntamiento desde 1875.",
+   "fuente": "https://www.hmdb.org/m.asp?m=127385",
+   "sitio": "HMDB (placa histórica)"
+  }
+ ]
+}

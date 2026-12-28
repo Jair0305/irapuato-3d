@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "templo-la-soledad",
+  "name": "Santuario de Nuestra Señora de la Soledad, Irapuato",
+  "city_id": "irapuato-3d",
+  "center": [
+    -101.348202,
+    20.672206
+  ],
+  "height_m": 43,
+  "height_source": "https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#santuario-de-la-soledad",
+  "author": "Jair0305",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "blanco",
+    "1": "cantera",
+    "2": "relieve",
+    "3": "sombra",
+    "4": "negra",
+    "5": "crema",
+    "6": "azotea",
+    "7": "vidrio",
+    "8": "madera",
+    "9": "bronce",
+    "10": "herreria"
+  }
+}

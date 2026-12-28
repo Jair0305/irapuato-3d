@@ -1,0 +1,55 @@
+// Templo del Hospitalito. Planta: OpenStreetMap vía Overture (65e84831). Medidas: dos fotografías ajustadas a esa planta (ALTURAS.md). Forma y color: fotografías públicas en Wikimedia Commons.
+import { THREE } from '../kit.mjs';
+import { BASE, rumbo, cornisa, campanario, cupula, cruz, florero, arco, salomonica, estatua, nicho, sillares, nervios, anillo, tambor, veleta } from '../piezas.mjs';
+export const paneles = { rojo: { color: '#AF3F36' }, cantera: { color: '#A08B75' }, relieve: { color: '#887460' }, sombra: { color: '#5E5145' }, domo: { color: '#BD483E' }, azotea: { color: '#A6604F' }, vidrio: { color: '#2B2F33', rugosidad: .3 }, madera: { color: '#4A3022' }, bronce: { color: '#5F6A58', metal: .5 }, herreria: { color: '#24282A' }, seto: { color: '#4E6B35' } };
+export const ficha = { name: 'Templo del Hospitalito, Irapuato', center: [-101.34868, 20.67346], height_m: 24.7, height_source: 'https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#templo-del-hospitalito', author: 'Jair0305' };
+// Marco de la fachada: u va del extremo poniente (0) al oriente (15.39); v entra hacia el norte
+const A = [-6.6, 19.5], B = [8.7, 17.8], C = 10.55, L = 15.39;
+export function construir(m, nivel) {
+  const f0 = BASE, en = (u, v, ry, fn) => m.en({ x: u, z: -v, ry }, fn), N = nivel;
+  const bloque = (u0, v0, u1, v1, h, panel = 'rojo') => { const u = (u0 + u1) / 2, v = (v0 + v1) / 2, a = u1 - u0, b = v1 - v0; m.caja(panel, u, f0, -v, a, h - f0, b); m.caja('cantera', u, h - .32, -v, a + .24, .3, b + .24); m.caja('azotea', u, h - .02, -v, a - .5, .1, b - .5); };
+  const ventana = (x, y, w, h, z = 0) => { m.en({ z: z + .06 }, () => m.placa('vidrio', new THREE.Shape(arco(x, y, w, h).getPoints(N ? 7 : 4)), .1)); if (N) m.en({ z: z + .12 }, () => m.placa('cantera', new THREE.Shape(arco(x, y - .2, w + .5, h + .45).getPoints(7)), .14, [arco(x, y, w, h)])); };
+  m.en({ x: A[0], z: A[1], ry: rumbo(B[0] - A[0], B[1] - A[1]) }, () => {
+    // cuerpos: anexo, nave con bóveda, crucero, brazos y ábside
+    bloque(0, .5, 7.3, 25.2, 5.8); bloque(7.2, .5, 14.4, 25, 7.5); bloque(3.8, 24.6, 19, 32.3, 7.2); bloque(7.2, 32, 15.2, 37.3, 7);
+    m.en({ x: C, y: 7.4, z: -.6, rx: -Math.PI / 2, s: [1, 1, 1] }, () => { const s = new THREE.Shape(); s.absellipse(0, 0, 2.9, 2.5, 0, Math.PI, false); s.lineTo(2.9, 0); m.en({ rx: Math.PI / 2, z: 0 }, () => m.placa('domo', s, 24, [], N ? 12 : 6)); });
+    // muro de la fachada, con el escalón curvo del extremo poniente
+    m.placa('rojo', [[0, f0], [0, 6.7], [.8, 6.72], [1.35, 6.95], [1.9, 7.45], [2.5, 7.85], [3.3, 8], [L, 8], [L, f0]], .9);
+    m.caja('rojo', 5.7, 0, -2.4, 4.6, 8, 4.4); m.caja('cantera', 5.6, 1.35, .06, 1.7, 1.95, .16); m.caja('vidrio', 5.6, 1.65, .12, .95, 1.3, .1); if (N) for (const q of [-.24, 0, .24]) m.caja('herreria', 5.6 + q, 1.65, .19, .04, 1.3, .04);
+    sillares(m, 'cantera', L, 0, 7.8, -1, { nivel: N }); cornisa(m, 'cantera', 1.7, 7.7, { x: 13.75, sal: .3, alto: .35 });
+    // portada de dos cuerpos
+    m.caja('cantera', C, 0, .1, 6.9, 8, .3); m.caja('relieve', C, 0, .28, 6.9, .35, .6);
+    const COL = [-2.95, -1.45, 1.45, 2.95];
+    for (const s of [-1, 1]) { m.caja('cantera', C + s * 2.2, .3, .42, 2.15, .9, .5); if (N) for (const q of COL.filter(c => c * s > 0)) m.caja('relieve', C + q, .35, .7, .56, .75, .08); nicho(m, 'cantera', 'sombra', C + s * 2.2, 1.7, .78, 1.75, { z: .25, nivel: N }); nicho(m, 'cantera', 'sombra', C + s * 2.2, 5.45, .78, 1.6, { z: .25, nivel: N }); }
+    for (const [i, q] of COL.entries()) { salomonica(m, 'cantera', C + q, 1.2, .5, .19, 2.75, { giro: i < 2 ? 1 : -1, nivel: N }); salomonica(m, 'relieve', C + q, 4.95, .46, .17, 2.4, { vueltas: 5, giro: i < 2 ? 1 : -1, nivel: N }); m.caja('cantera', C + q, 4.6, .46, .62, .36, .6); }
+    m.caja('cantera', C, 3.95, .3, 6.95, .35, .62); cornisa(m, 'cantera', 6.95, 4.25, { x: C - 3.475, sal: .75, alto: .38 }); m.caja('cantera', C, 7.32, .3, 6.95, .34, .6); cornisa(m, 'cantera', 6.95, 7.62, { x: C - 3.475, sal: .8, alto: .42 });
+    m.en({ z: .3 }, () => m.placa('madera', new THREE.Shape(arco(C, 0, 2.05, 3.2).getPoints(N ? 10 : 5)), .1)); if (N) { m.en({ z: .42 }, () => m.placa('cantera', new THREE.Shape(arco(C, 0, 2.6, 3.5).getPoints(10)), .2, [arco(C, 0, 2.05, 3.2)])); m.caja('herreria', C, 0, .33, .05, 3.1, .05); for (const y of [.8, 1.6, 2.4]) m.caja('herreria', C, y, .32, 1.9, .05, .04); for (const s of [-1, 1]) m.caja('relieve', C + s * 1.15, 2.05, .45, .42, .14, .24); }
+    m.caja('rojo', C, 4.7, .2, 2.35, 2.62, .2); m.caja('cantera', C, 4.85, .3, 1.6, 2.3, .16); m.caja('vidrio', C, 5.1, .36, 1.02, 1.8, .1); if (N) { for (const q of [-.4, -.2, 0, .2, .4]) m.caja('herreria', C + q, 5.1, .43, .035, 1.8, .035); for (const y of [5.5, 5.95, 6.4]) m.caja('herreria', C, y, .43, 1.02, .035, .035); }
+    // frontón semicircular festoneado con la luna, la Virgen y el sol
+    { const s = new THREE.Shape(); s.absellipse(C, 8, 2.75, 2.55, 0, Math.PI, false); s.lineTo(C + 2.75, 8); m.en({ z: .3 }, () => m.placa('cantera', s, .75, [], N ? 14 : 8)); const n = N ? 21 : 9; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI; m.en({ x: C + Math.cos(a) * 2.78, y: 8 + Math.sin(a) * 2.58, z: .02, rx: Math.PI / 2 }, () => m.cil('relieve', 0, 0, 0, N ? .23 : .42, N ? .23 : .42, .44, N ? 7 : 5)); }
+      for (const s of [-1, 1]) m.en({ x: C + s * 2.95, y: 8.22, z: .1, rx: Math.PI / 2 }, () => m.cil('relieve', 0, 0, 0, .3, .3, .5, N ? 12 : 6));
+      if (N) { nicho(m, 'relieve', 'sombra', C, 8.45, .66, 1.45, { z: .32, figura: 'cantera', nivel: N }); m.en({ x: C + 1.45, y: 9.05, z: .3 }, () => { m.en({ rx: Math.PI / 2 }, () => m.cil('relieve', 0, 0, 0, .4, .36, .16, 16)); anillo(14, .62, (X, Y) => m.barra('relieve', [X * .6, Y * .6, .06], [X, Y, .04], .05, 4, .015)); }); m.en({ x: C - 1.45, y: 9.05, z: .3, rx: Math.PI / 2 }, () => m.cil('relieve', 0, 0, 0, .5, .46, .14, 18)); for (const [q, y] of [[-2.15, 8.35], [-.8, 8.3], [.8, 8.3], [2.15, 8.35], [-.75, 10], [.75, 10]]) m.torno('relieve', C + q, y, .3, [[0, 0], [.16, .06], [.2, .2], [.12, .34], [0, .4]], 6); } }
+    m.caja('cantera', C, 10.5, -.05, .85, .4, .6); estatua(m, 'relieve', C, 10.85, -.05, 1.4, { alas: true, nivel: N });
+    // remate rojo de la esquina oriente
+    m.caja('cantera', 14.62, 7.98, -.55, 1.5, .28, 1.4); m.en({ x: 14.62, z: -.55, ry: Math.PI / 4 }, () => m.torno('domo', 0, 8.24, 0, [[.92, 0], [.86, .25], [.52, .75], [.42, 1.05]], 4, 5)); m.caja('cantera', 14.62, 9.25, -.55, .62, .16, .62); m.caja('cantera', 14.62, 9.4, -.55, .44, .75, .44); m.caja('cantera', 14.62, 10.12, -.55, .56, .14, .56);
+    // contrafuertes inclinados del costado oriente
+    for (const v of [5.5, 11, 16.5, 22]) en(14.35, v - .45, 0, () => { m.placa('rojo', [[0, f0], [1.45, f0], [1.12, 3.4], [.45, 6.75], [0, 7.1]], .9); if (N) for (const z of [-.08, -.82]) { m.barra('cantera', [1.45, 0, z], [1.12, 3.4, z], .12, 4); m.barra('cantera', [1.12, 3.4, z], [.45, 6.75, z], .12, 4); } });
+    // machón exterior con arco botarete y voluta
+    { const s = new THREE.Shape(); s.moveTo(L - .2, 0); s.lineTo(L - .2, 6.5); s.bezierCurveTo(L + .5, 6.5, L + .7, 5.35, 17.5, 5.25); s.lineTo(17.5, 0); s.lineTo(17.3, 0); s.lineTo(17.3, 3.6); s.absellipse(16.4, 3.6, .9, .95, 0, Math.PI, false); s.lineTo(15.5, 0); s.lineTo(L - .2, 0); en(0, .75, 0, () => m.placa('rojo', s, 1, [], N ? 10 : 5));
+      if (N) m.en({ x: L + .2, y: 6.35, z: -1.25, rx: Math.PI / 2 }, () => m.cil('cantera', 0, -.55, 0, .3, .3, 1.1, 12)); m.caja('rojo', 18.25, f0, -1.25, 1.75, 5.3 - f0, 1.7); m.caja('cantera', 18.25, 3.85, -1.25, 1.95, .2, 1.9); m.caja('cantera', 18.25, 5.2, -1.25, 1.95, .22, 1.9); m.en({ x: 18.25, z: -1.25, ry: Math.PI / 4 }, () => m.torno('domo', 0, 5.4, 0, [[1.1, 0], [1, .2], [.5, .75], [.36, .95]], 4, 5)); florero(m, 'cantera', 18.25, 6.3, -1.25, .24, N); }
+    // ventanas del crucero, el ábside y el anexo
+    en(3.8, 28.4, -Math.PI / 2, () => { ventana(0, 3.4, 1.1, 2); sillares(m, 'cantera', -3.85, 0, 6.8, 1, { nivel: N }); sillares(m, 'cantera', 3.85, 0, 6.8, -1, { nivel: N }); }); en(19, 28.4, Math.PI / 2, () => { ventana(0, 3.4, 1.1, 2); sillares(m, 'cantera', -3.85, 0, 6.8, 1, { nivel: N }); sillares(m, 'cantera', 3.85, 0, 6.8, -1, { nivel: N }); });
+    en(17, 24.6, 0, () => ventana(0, 3.4, 1, 1.9)); en(5.5, 32.3, Math.PI, () => ventana(0, 3.4, 1, 1.9)); en(11.2, 37.3, Math.PI, () => { m.en({ y: 2 }, () => ventana(0, 0, .8, 1)); sillares(m, 'cantera', -4, 0, 6.6, 1, { nivel: N }); sillares(m, 'cantera', 4, 0, 6.6, -1, { nivel: N }); });
+    en(0, 12.8, -Math.PI / 2, () => { for (const x of [-8, 0, 8]) ventana(x, 2.4, .9, 1.5); });
+    // cúpula del crucero
+    m.en({ x: 11.2, z: -28.6, ry: Math.PI / 8 }, () => { tambor(m, 'domo', 'cantera', 0, 7.1, 0, 4.05, 2.4, { w: 1, hv: 1.35, remate: 'cantera', alto: 1.1, nivel: N }); cupula(m, 'domo', 0, 9.5, 0, 3.75, 2.9, N ? 24 : 8, 30); nervios(m, 'domo', 0, 9.5, 0, 3.8, 2.95, { g: .13, nivel: N }); m.cil('cantera', 0, 12.25, 0, .85, .75, .25, 8); anillo(8, .56, (X, Z) => m.cil('cantera', X, 12.45, Z, .12, .11, 1.5, N ? 6 : 4), .5); m.cil('sombra', 0, 12.45, 0, .38, .38, 1.5, 6); m.cil('cantera', 0, 13.9, 0, .85, .85, .18, 8); cupula(m, 'domo', 0, 14.05, 0, .74, .85, N ? 12 : 6); }); cruz(m, 'herreria', 11.2, 14.85, -28.6, 1.65);
+    // torre: basamento de sillar, dos cuerpos con dos arcos por cara, tambor y cúpula rojos
+    en(5.7, 2.45, 0, () => { m.caja('cantera', 0, 7.9, 0, 4.7, 1.55, 4.7); if (N) for (const y of [8.45, 8.95]) m.caja('relieve', 0, y, 0, 4.74, .05, 4.74); m.caja('cantera', 0, 9.4, 0, 5.05, .3, 5.05);
+      campanario(m, 'cantera', 9.7, 4.4, 4.05, { n: 2, w: 1.5, ha: 2.95, base: .5, remate: 'relieve', nivel: N }); m.caja('cantera', 0, 13.72, 0, 5.05, .3, 5.05); campanario(m, 'cantera', 14, 4.1, 4.05, { n: 2, w: 1.42, ha: 3, base: .5, remate: 'relieve', nivel: N, campana: null }); m.caja('cantera', 0, 18.05, 0, 4.75, .28, 4.75);
+      for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { m.caja('domo', x * 2.02, 18.3, z * 2.02, .5, .55, .5); florero(m, 'cantera', x * 2.02, 18.85, z * 2.02, .2, N); }
+      m.en({ ry: Math.PI / 8 }, () => { m.cil('domo', 0, 18.3, 0, 2, 1.95, .75, 8); m.cil('cantera', 0, 18.98, 0, 2.08, 2.08, .12, 8); if (N) anillo(8, 1.95, (X, Z) => florero(m, 'cantera', X, 19.05, Z, .12, 1)); cupula(m, 'domo', 0, 19.05, 0, 1.75, 1.85, N ? 20 : 8, 40); m.cil('cantera', 0, 20.8, 0, .62, .55, .22, 8); anillo(8, .42, (X, Z) => m.cil('cantera', X, 21, Z, .1, .09, 1, N ? 6 : 4), .5); m.cil('sombra', 0, 21, 0, .28, .28, 1, 6); m.cil('cantera', 0, 21.95, 0, .68, .68, .15, 8); cupula(m, 'domo', 0, 22.08, 0, .58, .62, N ? 12 : 6); });
+      veleta(m, 'herreria', 0, 22.65, 0, 2.05, { cruceta: 1.5 }); });
+    // cruz de cantera del atrio dentro de su seto
+    m.en({ x: 4, z: 4.8 }, () => { m.caja('cantera', 0, f0, 0, 1.5, .5 - f0, 1.5); m.caja('cantera', 0, .5, 0, 1.05, .35, 1.05); m.caja('cantera', 0, .85, 0, .34, 2.9, .34); m.caja('cantera', 0, 2.75, 0, 1.6, .34, .34); if (N) m.torno('seto', 0, 0, 0, [[1.45, 0], [2.3, 0], [2.35, .55], [2.15, .75], [1.6, .75], [1.45, .55], [1.45, 0]], 18); });
+  });
+}

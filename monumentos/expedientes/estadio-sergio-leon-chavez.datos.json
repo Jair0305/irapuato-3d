@@ -1,0 +1,47 @@
+{
+ "datos": [
+  {
+   "t": "Arquitecto",
+   "v": "Manuel Ortega Barroeta",
+   "fuente": "https://es.wikipedia.org/wiki/Estadio_Sergio_Le%C3%B3n_Ch%C3%A1vez",
+   "sitio": "Wikipedia"
+  },
+  {
+   "t": "Cancha",
+   "v": "105 por 68 metros",
+   "fuente": "https://es.wikipedia.org/wiki/Estadio_Sergio_Le%C3%B3n_Ch%C3%A1vez",
+   "sitio": "Wikipedia"
+  },
+  {
+   "t": "Mundial de 1986",
+   "v": "URSS 6-0 Hungría, Hungría 2-0 Canadá y URSS 2-0 Canadá",
+   "fuente": "https://es.wikipedia.org/wiki/Estadio_Sergio_Le%C3%B3n_Ch%C3%A1vez",
+   "sitio": "Wikipedia"
+  },
+  {
+   "t": "Nombre actual",
+   "v": "Desde el 4 de enero de 1990",
+   "fuente": "https://es.wikipedia.org/wiki/Estadio_Sergio_Le%C3%B3n_Ch%C3%A1vez",
+   "sitio": "Wikipedia"
+  }
+ ],
+ "mira": [
+  {
+   "v": "La malla de la fachada, puesta en la remodelación que empezó en enero de 2024",
+   "fuente": "https://www.mediotiempo.com/futbol/liga-de-expansion-mx/el-sergio-leon-chavez-se-transforma-asi-marchan-las-obras-en-el-estadio-tiene-pinta-de-primera-division",
+   "sitio": "Mediotiempo"
+  }
+ ],
+ "historia": [
+  {
+   "v": "Se inauguró el 23 de marzo de 1969 con un partido que la Selección Mexicana le ganó 4 a 1 al Irapuato.",
+   "fuente": "https://es.wikipedia.org/wiki/Estadio_Sergio_Le%C3%B3n_Ch%C3%A1vez",
+   "sitio": "Wikipedia"
+  },
+  {
+   "v": "Al principio cabían 16,000 personas.",
+   "fuente": "https://es.wikipedia.org/wiki/Estadio_Sergio_Le%C3%B3n_Ch%C3%A1vez",
+   "sitio": "Wikipedia"
+  }
+ ]
+}

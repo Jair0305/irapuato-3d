@@ -1,0 +1,35 @@
+{
+ "datos": [
+  {
+   "t": "Horario del espectáculo",
+   "v": "7 a 9 de la noche; los jueves descansa",
+   "fuente": "https://www.zonaturistica.com/que-hacer-en/guanajuato/irapuato/fuente-de-aguas-danzarinas",
+   "sitio": "ZonaTurística"
+  },
+  {
+   "t": "Obra reciente",
+   "v": "En octubre de 2026 estaban en rehabilitación",
+   "fuente": "https://periodicocorreo.com.mx/irapuato/2026/oct/29/irapuato-rehabilita-las-fuentes-danzarinas-y-mejora-la-techumbre-del-mercado-hidalgo-170380.html",
+   "sitio": "Periódico Correo"
+  }
+ ],
+ "mira": [
+  {
+   "v": "Los chorros: forman abanicos, molinetes y torres, con luces de colores",
+   "fuente": "https://www.zonaturistica.com/que-hacer-en/guanajuato/irapuato/fuente-de-aguas-danzarinas",
+   "sitio": "ZonaTurística"
+  },
+  {
+   "v": "La música: el repertorio cambia según el día de la semana",
+   "fuente": "https://www.zonaturistica.com/que-hacer-en/guanajuato/irapuato/fuente-de-aguas-danzarinas",
+   "sitio": "ZonaTurística"
+  }
+ ],
+ "historia": [
+  {
+   "v": "Están en la plazuela Miguel Hidalgo, junto a la Catedral y el Mercado Hidalgo, y han sido parte del escenario del Festival de Jazz.",
+   "fuente": "https://programadestinosmexico.com/que-ver/destinos-mexico/fuentes-danzarinas-irapuato.html",
+   "sitio": "Programa Destinos México"
+  }
+ ]
+}

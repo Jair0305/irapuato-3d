@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "templo-san-francisco",
+  "name": "Templo de San Francisco, Irapuato",
+  "city_id": "irapuato-3d",
+  "center": [
+    -101.34592,
+    20.67268
+  ],
+  "height_m": 50.4,
+  "height_source": "https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#templo-de-san-francisco",
+  "author": "Jair0305",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "mostaza",
+    "1": "cantera",
+    "2": "relieve",
+    "3": "sombra",
+    "4": "blanco",
+    "5": "azotea",
+    "6": "vidrio",
+    "7": "madera",
+    "8": "talla",
+    "9": "bronce",
+    "10": "herreria"
+  }
+}

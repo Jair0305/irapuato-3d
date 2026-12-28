@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "estadio-sergio-leon-chavez",
+  "name": "Estadio Sergio León Chávez, Irapuato",
+  "city_id": "irapuato-3d",
+  "center": [
+    -101.35638,
+    20.68448
+  ],
+  "height_m": 15.7,
+  "height_source": "https://www.inegi.org.mx/app/biblioteca/ficha.html?upc=794551171806",
+  "author": "Jair0305",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "concreto",
+    "1": "malla",
+    "2": "grada",
+    "3": "azul",
+    "4": "rojo",
+    "5": "blanco",
+    "6": "coral",
+    "7": "negro",
+    "8": "lona",
+    "9": "acero",
+    "10": "vidrio",
+    "11": "pasto",
+    "12": "pasto2",
+    "13": "linea",
+    "14": "valla"
+  }
+}

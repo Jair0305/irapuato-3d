@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "fuentes-danzarinas",
+  "name": "Fuentes Danzarinas, Irapuato",
+  "city_id": "irapuato-3d",
+  "center": [
+    -101.34612,
+    20.674415
+  ],
+  "height_m": 8,
+  "height_source": "https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#fuentes-danzarinas",
+  "author": "Jair0305",
+  "license": "CC-BY-4.0",
+  "units": "m",
+  "up": "Y",
+  "base_y": 0,
+  "lod0": "lod0.glb",
+  "lod1": "lod1.glb",
+  "attributes": [
+    "NORMAL",
+    "_PANEL"
+  ],
+  "panels": {
+    "0": "agua",
+    "1": "espuma",
+    "2": "chorro",
+    "3": "losa",
+    "4": "junta",
+    "5": "cantera",
+    "6": "boquilla",
+    "7": "herreria",
+    "8": "foco_rosa",
+    "9": "foco_azul",
+    "10": "foco_ambar"
+  }
+}

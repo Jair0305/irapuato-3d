@@ -1,0 +1,239 @@
+[
+ {
+  "id": "fuentes-danzarinas",
+  "ciudad": "irapuato",
+  "nombre": "Fuentes Danzarinas",
+  "corto": "Fuentes Danzarinas",
+  "centro": [
+   -101.34612,
+   20.674415
+  ],
+  "huellas": [],
+  "altura_m": 8,
+  "altura_t": "Chorro más alto",
+  "altura_tipo": "estimada",
+  "anio": 2004,
+  "frase": "Al caer el sol, sus chorros bailan en abanicos, molinetes y torres al ritmo de la música.",
+  "fuente_frase": "https://www.zonaturistica.com/que-hacer-en/guanajuato/irapuato/fuente-de-aguas-danzarinas",
+  "altura_nota": "La altura del chorro más alto se estimó con fotografías. El baile del mapa es dibujo: no sigue la música ni el horario reales.",
+  "altura_fuente": "https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#fuentes-danzarinas",
+  "nivel_agua": 0.36,
+  "anio_fuente": "https://www.zonaturistica.com/que-hacer-en/guanajuato/irapuato/fuente-de-aguas-danzarinas",
+  "anio_nota": "ZonaTurística dice que ofrece el espectáculo desde 2004. Periódico Correo habla de más de 20 años de historia.",
+  "frente": [
+   170,
+   40,
+   45,
+   12
+  ],
+  "talla": [
+   30,
+   60
+  ],
+  "abierto": true,
+  "medida": {
+   "t": "Espejo de agua",
+   "v": "418 m², medido en el mapa",
+   "corto": "Espejo de agua de 418 m²"
+  }
+ },
+ {
+  "id": "templo-san-francisco",
+  "ciudad": "irapuato",
+  "nombre": "Templo de San Francisco, el Convento",
+  "corto": "San Francisco",
+  "alias": [
+   "Templo de San Francisco",
+   "Templo del Convento"
+  ],
+  "centro": [
+   -101.34592,
+   20.67268
+  ],
+  "huellas": [
+   "8daca784-76d0-4479-9f51-2a21e93b668b",
+   "f03e324b-c17c-459b-9340-6f49b504ff24"
+  ],
+  "recorta": {
+   "huellas": [
+    "2c58bdcd-c707-49e8-9902-6f5805567390"
+   ],
+   "planta": [
+    [
+     10.9,
+     9.9
+    ],
+    [
+     11.7,
+     18.9
+    ],
+    [
+     25.2,
+     17.7
+    ],
+    [
+     24.4,
+     8.8
+    ]
+   ]
+  },
+  "altura_m": 50.4,
+  "altura_tipo": "estimada",
+  "anio": 1779,
+  "anio_texto": "1779; la torre se completó en 1975",
+  "frase": "En su convento funcionó la primera escuela para niños de Irapuato.",
+  "fuente_frase": "https://www.hmdb.org/m.asp?m=127339",
+  "altura_nota": "No hay altura publicada: se calculó con cuatro fotografías y la planta de OpenStreetMap. Puede variar unos 3.5 m.",
+  "altura_fuente": "https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#templo-de-san-francisco",
+  "anio_fuente": "https://www.hmdb.org/m.asp?m=127339",
+  "anio_nota": "Año que da la placa del templo. La placa vecina (HMDB 127340) dice que las torres se terminaron en los años sesenta; aquí se toma 1975, que es lo que dice la del propio templo.",
+  "frente": [
+   265,
+   26,
+   80,
+   32
+  ],
+  "talla": [
+   38,
+   60
+  ]
+ },
+ {
+  "id": "templo-la-soledad",
+  "ciudad": "irapuato",
+  "nombre": "Santuario de Nuestra Señora de la Soledad",
+  "corto": "La Soledad",
+  "alias": [
+   "Templo de la Soledad"
+  ],
+  "centro": [
+   -101.348202,
+   20.672206
+  ],
+  "huellas": [],
+  "recorta": {
+   "huellas": [
+    "e8fe98b1-770f-4746-b482-dfc4b753ba07"
+   ],
+   "planta": [
+    [
+     18,
+     -20.1
+    ],
+    [
+     -21.5,
+     -9.2
+    ],
+    [
+     -26.2,
+     0
+    ],
+    [
+     -20,
+     21.5
+    ],
+    [
+     26.5,
+     8.2
+    ]
+   ]
+  },
+  "altura_m": 43,
+  "altura_tipo": "estimada",
+  "anio": 1710,
+  "anio_texto": "Siglo XVIII; ya se menciona en 1710",
+  "anio_corto": "S. XVIII",
+  "frase": "Guarda a la Virgen de la Soledad, elegida patrona de Irapuato en 1812.",
+  "fuente_frase": "https://www.irapuato.gob.mx/centrohistorico/en/?p=635",
+  "altura_nota": "No hay altura publicada: se calculó con cinco fotografías y con los techos del modelo de superficie del INEGI. Puede variar unos 3 m.",
+  "altura_fuente": "https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#santuario-de-la-soledad",
+  "anio_fuente": "https://www.hmdb.org/m.asp?m=127385",
+  "anio_nota": "La placa dice que la construcción actual es del siglo XVIII y que su dedicación ya aparece en documentos de 1710. No da un año de término.",
+  "frente": [
+   343,
+   48,
+   75,
+   14
+  ],
+  "talla": [
+   31,
+   60
+  ]
+ },
+ {
+  "id": "templo-hospitalito",
+  "ciudad": "irapuato",
+  "nombre": "Templo del Hospitalito",
+  "corto": "Hospitalito",
+  "alias": [
+   "Templo de la Misericordia",
+   "El Hospitalito"
+  ],
+  "centro": [
+   -101.34868,
+   20.67346
+  ],
+  "huellas": [
+   "65e84831-a8a5-4529-ba0d-ae8376e5793e",
+   "bf1a967a-9425-4914-9ce6-bf5dfd0f88fe"
+  ],
+  "altura_m": 24.7,
+  "altura_tipo": "estimada",
+  "anio": 1733,
+  "anio_texto": "1733, fecha de la fachada",
+  "frase": "En lo alto de su fachada, la Virgen está entre el sol y la luna, y san Miguel vence a un demonio.",
+  "fuente_frase": "https://colonialmexico.blogspot.com/2020/01/irapuato-el-templo-del-hospitalito.html",
+  "altura_nota": "No hay altura publicada: se calculó con dos fotografías y la planta de OpenStreetMap. Puede variar alrededor de 1 m.",
+  "altura_fuente": "https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#templo-del-hospitalito",
+  "anio_fuente": "https://colonialmexico.blogspot.com/2020/01/irapuato-el-templo-del-hospitalito.html",
+  "anio_nota": "Es la fecha de la fachada. La primera construcción se atribuye a Vasco de Quiroga, entre 1570 y 1590, y hubo reconstrucciones en 1713, 1733, 1968 y 1978 (Programa Destinos México).",
+  "frente": [
+   174,
+   22,
+   45,
+   19
+  ],
+  "talla": [
+   26,
+   60
+  ]
+ },
+ {
+  "id": "estadio-sergio-leon-chavez",
+  "ciudad": "irapuato",
+  "nombre": "Estadio Sergio León Chávez",
+  "corto": "Estadio",
+  "centro": [
+   -101.35638,
+   20.68448
+  ],
+  "huellas": [
+   "55bd4d7b-be42-4b11-a1d8-9d4446e65598"
+  ],
+  "altura_m": 15.7,
+  "altura_tipo": "estimada",
+  "anio": 1969,
+  "frase": "Fue sede del Mundial de 1986: aquí la Unión Soviética goleó 6 a 0 a Hungría.",
+  "fuente_frase": "https://es.wikipedia.org/wiki/Estadio_Sergio_Le%C3%B3n_Ch%C3%A1vez",
+  "altura_nota": "No hay altura publicada: es el punto más alto de sus techos en el modelo de superficie del INEGI.",
+  "altura_fuente": "https://github.com/Jair0305/irapuato-3d/blob/main/ALTURAS.md#estadio-sergio-le%C3%B3n-ch%C3%A1vez",
+  "base": 1.4,
+  "anio_fuente": "https://es.wikipedia.org/wiki/Estadio_Sergio_Le%C3%B3n_Ch%C3%A1vez",
+  "anio_nota": "Inaugurado el 23 de marzo de 1969. El primer partido, no oficial, se jugó el 27 de octubre de 1968.",
+  "frente": [
+   150,
+   150,
+   210,
+   70
+  ],
+  "talla": [
+   95,
+   52
+  ],
+  "medida": {
+   "t": "Capacidad",
+   "v": "25,000 lugares",
+   "corto": "25,000 lugares"
+  }
+ }
+]

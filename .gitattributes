@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pmtiles binary
+*.bin binary
+*.glb binary
+*.webp binary
+*.png binary
+*.woff2 binary

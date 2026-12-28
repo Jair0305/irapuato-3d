@@ -1,0 +1,46 @@
+{
+ "datos": [
+  {
+   "t": "Autorización",
+   "v": "Carlos III, 1 de junio de 1765",
+   "fuente": "https://www.irapuato.gob.mx/centrohistorico/en/?p=647",
+   "sitio": "Gobierno de Irapuato"
+  },
+  {
+   "t": "Torre",
+   "v": "Dos cuerpos, completada en 1975",
+   "fuente": "https://www.hmdb.org/m.asp?m=127339",
+   "sitio": "HMDB (placa histórica)"
+  },
+  {
+   "t": "Planta",
+   "v": "Cruz latina, con bóveda de lunetos y cúpula en el crucero",
+   "fuente": "https://www.hmdb.org/m.asp?m=127339",
+   "sitio": "HMDB (placa histórica)"
+  }
+ ],
+ "mira": [
+  {
+   "v": "La torre de dos cuerpos, casi dos siglos más joven que el templo",
+   "fuente": "https://www.hmdb.org/m.asp?m=127339",
+   "sitio": "HMDB (placa histórica)"
+  },
+  {
+   "v": "La cúpula sobre el crucero",
+   "fuente": "https://www.hmdb.org/m.asp?m=127339",
+   "sitio": "HMDB (placa histórica)"
+  }
+ ],
+ "historia": [
+  {
+   "v": "Se fundó con el terreno y el dinero que dejó en su testamento Ramón Barreto de Tábora.",
+   "fuente": "https://www.hmdb.org/m.asp?m=127339",
+   "sitio": "HMDB (placa histórica)"
+  },
+  {
+   "v": "El convento se demolió a mediados del siglo XX y solo quedó el templo.",
+   "fuente": "https://www.irapuato.gob.mx/centrohistorico/en/?p=647",
+   "sitio": "Gobierno de Irapuato"
+  }
+ ]
+}
