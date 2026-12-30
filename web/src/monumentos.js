@@ -29,6 +29,7 @@ export class Monumentos {
   }
   material(m) { // luz de noche: baña la base, enciende los vidrios y deja a cada foco su color
     m = new THREE.MeshLambertMaterial({ color: m.color, emissive: m.emissive, side: m.side, name: m.name }); const vid = /vidrio|ventan|cristal|vano|luz|lampar/i.test(m.name) ? 1 : 0, foco = /^foco/.test(m.name) ? 2.2 : /^(agua|espuma)$/.test(m.name) ? .42 : 0;
+    m.customProgramCacheKey = () => 'monumento' + vid + foco; // sin clave propia, vidrios, focos y muros compartirían el mismo brillo
     m.onBeforeCompile = s => { s.uniforms.uNoche = CIELO.uNoche; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = ( modelMatrix * vec4( position, 1. ) ).y;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vY; uniform float uNoche;').replace('#include <color_fragment>', `#include <color_fragment>\ntotalEmissiveRadiance *= .25 + .9 * uNoche; totalEmissiveRadiance += uNoche * ( ${foco ? `diffuseColor.rgb * ${foco.toFixed(2)}` : vid ? 'vec3( 1., .72, .38 ) * .7' : 'diffuseColor.rgb * vec3( 1., .72, .42 ) * ( .28 + .4 * smoothstep( 32., 4., vY ) )'} );`); }; return m;
   }
   /** Chorros de fuente: cada uno sube y baja con su propio compás sobre el nivel del agua, y de noche toma el color de los focos. El ritmo es dibujo. */
